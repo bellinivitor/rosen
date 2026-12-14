@@ -28,7 +28,7 @@ ssh -N -L 5433:127.0.0.1:5432 usuario@seu-servidor.com
 
 você cola esse comando no Rosen uma vez e, dali em diante, liga e desliga o túnel com um clique, pela janela ou pela barra de menus. Ele reconecta sozinho, avisa quando algo dá errado em português claro e guarda chaves e senhas num cofre criptografado, liberado pelo Touch ID.
 
-E para entrar no servidor, em vez de lembrar `ssh -p 2222 -J bastion deploy@...`, você clica em **Abrir no Warp** (ou no Terminal) e o Rosen entrega a senha ao `ssh`, direto do mesmo cofre.
+Para entrar no servidor, escolha seu terminal nos Ajustes e clique em **Abrir no Warp**, **Abrir no Rex** ou **Abrir no Terminal**. O Rosen entrega a senha ao `ssh` direto do mesmo cofre.
 
 > **Versão beta.** O Rosen funciona no dia a dia, mas ainda pode ter arestas. Se algo estranho acontecer, [abra uma issue](https://github.com/bellinivitor/rosen/issues).
 
@@ -91,7 +91,7 @@ Requer macOS 14 (Sonoma) ou mais recente. Funciona em Macs com Apple Silicon e I
 
 O Rosen guarda os servidores que você acessa por SSH e abre cada um numa aba nova do seu terminal, com o `ssh` já rodando.
 
-- **Warp ou Terminal**: escolha nos Ajustes.
+- Escolha **Warp**, **Rex** ou **Terminal** em Ajustes → Terminal → Abrir servidores no. Na primeira abertura pelo Rex, o macOS pode pedir permissão para o Rosen controlar o Rex.
 - **Login sem digitar**: com a senha ou passphrase salva, o Rosen a entrega ao `ssh` pelo askpass (com Touch ID, se a credencial exigir). O que não estiver salvo, como um código 2FA, ele pergunta no próprio painel. Com ssh-agent, o `ssh` roda como de costume e pergunta no terminal.
 - **Cole um comando** `ssh -p 2222 -J bastion user@host` e o formulário se preenche.
 - **Importe do `~/.ssh/config`**: cada `Host` vira um servidor que usa o próprio alias, então o `ssh` continua lendo HostName, chave e ProxyJump do seu config.
@@ -141,7 +141,6 @@ O Rosen usa o `ssh` do próprio macOS (`/usr/bin/ssh`) e nunca envia nada para f
 
 - **Sem assinatura Apple.** Daí o comando `xattr` na primeira abertura. Pelo mesmo motivo, o macOS pode pedir de novo acesso à chave do cofre depois de uma atualização: clique em **Permitir sempre**.
 - **O Touch ID é uma trava do app.** O cofre é criptografado, mas a chave dele no Keychain não depende da biometria. Amarrar as duas exige assinatura com Developer ID, prevista para quando o app for assinado.
-- **Terminais.** Por enquanto, Warp e o Terminal do macOS.
 - **Interface só em português.**
 
 ## Desenvolvimento

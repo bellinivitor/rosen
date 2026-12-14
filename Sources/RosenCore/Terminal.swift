@@ -2,13 +2,14 @@ import Foundation
 
 /// Terminais onde o Rosen abre sessões interativas.
 public enum TerminalApp: String, Codable, CaseIterable, Identifiable, Sendable {
-    case warp, terminal
+    case warp, rex, terminal
 
     public var id: String { rawValue }
 
     public var title: String {
         switch self {
         case .warp: return "Warp"
+        case .rex: return "Rex"
         case .terminal: return "Terminal"
         }
     }
@@ -16,6 +17,7 @@ public enum TerminalApp: String, Codable, CaseIterable, Identifiable, Sendable {
     public var bundleIdentifier: String {
         switch self {
         case .warp: return "dev.warp.Warp-Stable"
+        case .rex: return "com.superlogical.rex"
         case .terminal: return "com.apple.Terminal"
         }
     }

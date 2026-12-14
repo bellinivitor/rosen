@@ -36,6 +36,57 @@ struct OpenCommandLauncher: TerminalLauncher {
     }
 }
 
+/// O Rex usa AppleScript para abrir uma aba já executando um comando.
+struct RexLauncher: TerminalLauncher {
+    let app = TerminalApp.rex
+
+    // O script e o askpass estão neste Mac, mesmo quando o Rex exibe uma sessão remota.
+    static let openTab = """
+    on run argv
+        set connectionCommand to quoted form of (item 1 of argv)
+        tell application id "\(TerminalApp.rex.bundleIdentifier)"
+            activate
+            set activeSession to current session
+            if activeSession is not missing value then
+                if not (remote of activeSession) then
+                    run command connectionCommand in activeSession
+                    return
+                end if
+            end if
+            new session running connectionCommand
+            return
+        end tell
+    end run
+    """
+
+    func launch(script: URL) async throws {
+        guard app.isInstalled else { throw TerminalLaunchError.notInstalled(app) }
+        // A primeira execução pode aguardar a permissão de Automação do macOS.
+        try await Task.detached {
+            let process = Process()
+            process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+            process.arguments = ["-e", Self.openTab, script.path]
+            process.standardOutput = FileHandle.nullDevice
+            let errors = Pipe()
+            process.standardError = errors
+            do {
+                try process.run()
+            } catch {
+                throw TerminalLaunchError.failed(app, error.localizedDescription)
+            }
+            let data = errors.fileHandleForReading.readDataToEndOfFile()
+            process.waitUntilExit()
+            guard process.terminationStatus == 0 else {
+                let reason = String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
+                if reason.contains("(-1743)") {
+                    throw TerminalLaunchError.failed(app, "Permita que o Rosen controle o Rex em Ajustes do Sistema → Privacidade e Segurança → Automação.")
+                }
+                throw TerminalLaunchError.failed(app, reason.isEmpty ? "Falha ao abrir a aba." : reason)
+            }
+        }.value
+    }
+}
+
 extension TerminalApp {
     var applicationURL: URL? {
         NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleIdentifier)
@@ -43,7 +94,12 @@ extension TerminalApp {
 
     var isInstalled: Bool { applicationURL != nil }
 
-    var launcher: TerminalLauncher { OpenCommandLauncher(app: self) }
+    var launcher: TerminalLauncher {
+        switch self {
+        case .rex: return RexLauncher()
+        case .warp, .terminal: return OpenCommandLauncher(app: self)
+        }
+    }
 
     static var installed: [TerminalApp] { allCases.filter(\.isInstalled) }
 

@@ -28,6 +28,8 @@
     <string>14.0</string>
     <key>NSHighResolutionCapable</key>
     <true/>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>O Rosen precisa controlar o Rex para abrir suas conexões SSH em novas abas.</string>
     <key>NSHumanReadableCopyright</key>
     <string>Rosen — túneis e acessos SSH</string>
     <key>NSSupportsAutomaticTermination</key>

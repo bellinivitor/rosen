@@ -103,5 +103,6 @@ fi
 cp "$BUILD/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 
 # Assinatura: use SIGN_IDENTITY="Developer ID Application: ..." para distribuição; padrão é ad-hoc.
-codesign --force --options runtime --timestamp=none --sign "${SIGN_IDENTITY:--}" "$APP" >/dev/null
+codesign --force --options runtime --entitlements "$ROOT/Resources/Rosen.entitlements" \
+  --timestamp=none --sign "${SIGN_IDENTITY:--}" "$APP" >/dev/null
 echo "✓ $APP"

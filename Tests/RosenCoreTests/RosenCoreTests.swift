@@ -432,6 +432,9 @@ struct TerminalTests {
 
     @Test func terminais() {
         #expect(TerminalApp.warp.bundleIdentifier == "dev.warp.Warp-Stable")
+        #expect(TerminalApp.rex.bundleIdentifier == "com.superlogical.rex")
+        #expect(TerminalApp.rex.title == "Rex")
+        #expect(TerminalApp(rawValue: "rex") == .rex)
         #expect(TerminalApp.terminal.bundleIdentifier == "com.apple.Terminal")
         #expect(TerminalApp(rawValue: "warp") == .warp)
     }
